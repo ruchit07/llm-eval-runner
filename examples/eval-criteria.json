@@ -1,0 +1,10 @@
+{
+  "suite": "support-qa",
+  "thresholds": {
+    "accuracy": 0.5,
+    "groundedness": 0.7,
+    "latencyP95Ms": 2000,
+    "costPerQueryUsd": 0.005
+  },
+  "failOnRegression": true
+}

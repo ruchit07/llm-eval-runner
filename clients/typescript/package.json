@@ -1,0 +1,33 @@
+{
+  "name": "@ruchit07/llm-eval-runner",
+  "version": "1.0.0",
+  "description": "TypeScript client for llm-eval-runner — write eval test cases and grade LLM outputs in CI",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": ["llm", "evals", "ci", "rag", "ai-engineering", "testing"],
+  "author": "Ruchit Suthar <https://ruchitsuthar.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruchit07/llm-eval-runner.git",
+    "directory": "clients/typescript"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}

@@ -1,0 +1,51 @@
+name: 'LLM Eval Runner'
+description: 'Run an LLM eval suite in CI and fail the build on regression — accuracy, groundedness, latency, cost.'
+author: 'Ruchit Suthar'
+branding:
+  icon: 'check-circle'
+  color: 'purple'
+
+inputs:
+  test-cases:
+    description: 'Path to test-cases.json (each case needs an `actual` block for replay)'
+    required: true
+  thresholds:
+    description: 'Path to eval-criteria.json'
+    required: false
+    default: ''
+  suite:
+    description: 'Suite name (shown in the report)'
+    required: false
+    default: 'ci'
+  json-out:
+    description: 'Path to write the JSON report artifact'
+    required: false
+    default: 'eval-report.json'
+  fail-on-regression:
+    description: 'Fail the job if the suite fails (set false to report only)'
+    required: false
+    default: 'true'
+  python-version:
+    description: 'Python version to use'
+    required: false
+    default: '3.11'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install llm-eval-runner
+      shell: bash
+      run: pip install llm-eval-runner==1.0.0
+
+    - name: Run eval suite
+      shell: bash
+      run: |
+        ARGS="${{ inputs.test-cases }} --suite '${{ inputs.suite }}' --json-out '${{ inputs.json-out }}'"
+        if [ -n "${{ inputs.thresholds }}" ]; then ARGS="$ARGS --thresholds '${{ inputs.thresholds }}'"; fi
+        if [ "${{ inputs.fail-on-regression }}" != "true" ]; then ARGS="$ARGS --no-fail"; fi
+        eval "llm-eval run $ARGS"

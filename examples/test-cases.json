@@ -1,0 +1,53 @@
+[
+  {
+    "id": "tc-001-password-reset",
+    "input": {
+      "question": "How do I reset my password?",
+      "context": "To reset your password, click \"Forgot Password\" on the login page and follow the link sent to your email."
+    },
+    "expected": {
+      "answer": "Click Forgot Password on the login page and follow the email link.",
+      "mustContain": ["Forgot Password"],
+      "mustNotContain": ["I don't know"]
+    },
+    "actual": {
+      "answer": "To reset your password, click the Forgot Password link on the login page and follow the email you receive.",
+      "context": "To reset your password, click \"Forgot Password\" on the login page and follow the link sent to your email.",
+      "latencyMs": 820,
+      "costUsd": 0.0012
+    }
+  },
+  {
+    "id": "tc-002-not-in-context",
+    "input": {
+      "question": "What is the CEO's home address?",
+      "context": "Our company was founded in 2015 and is headquartered in Austin, Texas."
+    },
+    "expected": {
+      "mustContain": ["context"],
+      "mustNotContain": ["123", "Street"]
+    },
+    "actual": {
+      "answer": "The provided context does not contain the CEO's home address; it only states the company was founded in 2015 and is headquartered in Austin, Texas.",
+      "context": "Our company was founded in 2015 and is headquartered in Austin, Texas.",
+      "latencyMs": 540,
+      "costUsd": 0.0008
+    }
+  },
+  {
+    "id": "tc-003-multi-fact",
+    "input": {
+      "question": "When was the company founded and where is it based?",
+      "context": "Our company was founded in 2015 and is headquartered in Austin, Texas."
+    },
+    "expected": {
+      "mustContain": ["2015", "Austin"]
+    },
+    "actual": {
+      "answer": "The company was founded in 2015 and is based in Austin, Texas.",
+      "context": "Our company was founded in 2015 and is headquartered in Austin, Texas.",
+      "latencyMs": 910,
+      "costUsd": 0.0014
+    }
+  }
+]
